@@ -35,13 +35,12 @@ class Limitedstack : public Stack<T>{
 
         virtual ~Limitedstack() = default;
 
-        Limitedstack(const Limitedstack& stack){
-            Stack<T> stack; 
+        Limitedstack(const Limitedstack& stack) : Stack<T>(stack){
             limit=stack.limit;
         }
 
-        Limitedstack(Limitedstack&& stack){
-            Stack<T> = std::move(stack); limit = stack.limit;
+        Limitedstack(Limitedstack&& stack): Stack<T>(std::move(stack)) {
+            limit = stack.limit;
             stack.limit = 0;
         }
 
@@ -53,10 +52,10 @@ class Limitedstack : public Stack<T>{
         }
 
         Limitedstack& operator=(Limitedstack&& stack) {
-            if (this == &stack) return *this;
-            Stack<T>::operator=(std::move(stack));
-            limit = other.limit;
-            stack.limit = 0;
+            if (this == &stack) return *this; 
+            Stack<T>::operator=(std::move(stack)); 
+            limit = stack.limit; 
+            stack.limit = 0; 
             return *this;
         }
 
@@ -68,8 +67,8 @@ class Limitedstack : public Stack<T>{
         friend istream& operator>> (istream& in,  Limitedstack& ls){
             int n; in>>n; int f=0;
             if(n<0) throw NegativeSizeException();
-            if (n>ls.limit-ls.size){
-                f = 1; n = ls.limit-ls.size;
+            if (n>ls.limit-ls.getsize()){
+                f = 1; n = ls.limit-ls.getsize();
             }
             for (int i=0; i<n;i++){
                 T value; in>>value;
