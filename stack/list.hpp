@@ -3,11 +3,6 @@
 #include "errors.hpp"
 using namespace std;
 
-#pragma once
-#include <iostream>
-#include "errors.hpp"
-using namespace std;
-
 template <typename T>
 class List{
     protected:
@@ -31,6 +26,16 @@ class List{
             }
         }
 
+        List(List&& list){
+            head = list.head;
+            end = list.end;
+            count = list.count;
+
+            list.head = nullptr;
+            list.end = nullptr;
+            list.count = 0;
+        }
+
         const List& operator= (const List& list){
             if(this == &list) throw SameDataException();
 
@@ -39,6 +44,18 @@ class List{
             end = tmp.end;
             tmp.head=nullptr;
             tmp.end = nullptr;
+            return *this;
+        }
+
+        List& operator=(List&& list){
+            if (this == &list) return *this;
+            clear();
+
+            head = list.head;
+            end = list.end;
+            list.head = nullptr;
+            list.end = nullptr;
+
             return *this;
         }
 
