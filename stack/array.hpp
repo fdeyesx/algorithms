@@ -20,26 +20,26 @@ class Array{
         }
 
         Array(Array&& arr){
-            size = other.size;
-            capacity = other.capacity;
-            data = other.data;
+            size = arr.size;
+            capacity = arr.capacity;
+            data = arr.data;
 
-            other.size = 0;
-            other.capacity = 0;
-            other.data = nullptr;
+            arr.size = 0;
+            arr.capacity = 0;
+            arr.data = nullptr;
         }
 
         Array& operator=(Array&& arr){
-            if (this == &other) return *this;
+            if (this == &arr) return *this;
             delete[] data;
 
-            size = other.size;
-            capacity = other.capacity;
-            data = other.data;
+            size = arr.size;
+            capacity = arr.capacity;
+            data = arr.data;
 
-            other.size = 0;
-            other.capacity = 0;
-            other.data = nullptr;
+            arr.size = 0;
+            arr.capacity = 0;
+            arr.data = nullptr;
 
             return *this;
         }
@@ -72,6 +72,7 @@ class Array{
             T val = data[0];
             for (int i = 0; i<size; i++) data[i] = data[i+1];
             size--;
+            return val;
         }
 
         friend ostream& operator<< (ostream& out, Array& arr){
@@ -107,7 +108,7 @@ class Array{
             size = 0;
         }
 
-        T getsize(){return size;}
+        int getsize(){return size;}
     private:
         void resize(){
             capacity*=2;
