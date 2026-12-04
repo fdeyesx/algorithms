@@ -33,6 +33,33 @@ class Limitedstack : public Stack<T>{
             limit = max;
         }
 
+        virtual ~Limitedstack() = default;
+
+        Limitedstack(const Limitedstack& stack){
+            Stack<T> stack; 
+            limit=stack.limit;
+        }
+
+        Limitedstack(Limitedstack&& stack){
+            Stack<T> = std::move(stack); limit = stack.limit;
+            stack.limit = 0;
+        }
+
+        Limitedstack& operator=(const Limitedstack& stack) {
+            if (this == &stack) return *this;
+            Stack<T>::operator=(stack);
+            limit = stack.limit;
+            return *this;
+        }
+
+        Limitedstack& operator=(Limitedstack&& stack) {
+            if (this == &stack) return *this;
+            Stack<T>::operator=(std::move(stack));
+            limit = other.limit;
+            stack.limit = 0;
+            return *this;
+        }
+
         virtual void push(T value){
             if (this->getsize()>=limit) throw OverflowDataException();
             Stack<T>::push(value);
