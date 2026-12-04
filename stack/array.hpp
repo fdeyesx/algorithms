@@ -1,5 +1,6 @@
 #pragma once
 #include <iostream>
+#include <memory>
 #include "errors.hpp"
 using namespace std;
 
@@ -18,9 +19,29 @@ class Array{
             for (int i = 0;i<size;i++) data[i] = arr.data[i];
         }
 
-        T& operator[](int index){
-            if (index<0 || index >= size) throw OverflowDataException();
-            return data[index];
+        Array(Array&& arr){
+            size = other.size;
+            capacity = other.capacity;
+            data = other.data;
+
+            other.size = 0;
+            other.capacity = 0;
+            other.data = nullptr;
+        }
+
+        Array& operator=(Array&& arr){
+            if (this == &other) return *this;
+            delete[] data;
+
+            size = other.size;
+            capacity = other.capacity;
+            data = other.data;
+
+            other.size = 0;
+            other.capacity = 0;
+            other.data = nullptr;
+
+            return *this;
         }
 
         const Array& operator= (const Array& arr){
@@ -35,6 +56,11 @@ class Array{
             capacity = arr.capacity;
             
             return *this;
+        }
+
+        T& operator[](int index){
+            if (index<0 || index >= size) throw OverflowDataException();
+            return data[index];
         }
 
         T pop_back(){
