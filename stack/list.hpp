@@ -42,8 +42,10 @@ class List{
             List tmp(list); clear();
             head = tmp.head;
             end = tmp.end;
+            count = tmp.count;
             tmp.head=nullptr;
             tmp.end = nullptr;
+            tmp.count = 0;
             return *this;
         }
 
@@ -53,9 +55,10 @@ class List{
 
             head = list.head;
             end = list.end;
+            count = list.count;
             list.head = nullptr;
             list.end = nullptr;
-
+            list.count = 0;
             return *this;
         }
 
@@ -132,6 +135,7 @@ class List{
                 delete tmp;
             }
             end = nullptr;
+            count = 0;
         }
-        T getsize(){return count;}
+        int getsize(){return count;}
 };
